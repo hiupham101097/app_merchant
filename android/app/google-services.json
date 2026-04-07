@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "804094823022",
+    "project_id": "ctm-project-61362",
+    "storage_bucket": "ctm-project-61362.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:804094823022:android:f584db5d51feaa9073f47f",
+        "android_client_info": {
+          "package_name": "com.chothongminh.merchant"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDjA3uVoxDm8wn3VD2P7fihWr3jQeugwqM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:804094823022:android:133cb2d9a9b28f5f73f47f",
+        "android_client_info": {
+          "package_name": "com.chothongminh.merchant.dev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDjA3uVoxDm8wn3VD2P7fihWr3jQeugwqM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

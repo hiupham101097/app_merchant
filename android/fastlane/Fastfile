@@ -1,0 +1,83 @@
+######## Android CONFIGURATIONS
+app_id = "1:804094823022:android:f584db5d51feaa9073f47f"
+package_name = "com.chothongminh.merchant"
+latest_version_name = "1.0.0"
+latest_version_code = 1
+json_key_file = File.expand_path("../cers/google_api.json", __dir__)
+gradle_file_path = File.expand_path("../app/build.gradle.kts", __dir__)
+groups_test = "Merchant_Tester"
+# slack_weebhook_url = ENV["SLACK_WEBHOOK_URL"]
+
+
+default_platform(:android)
+
+platform :android do
+  desc "Push a new build to Firebase App"
+
+ # Build file apk
+  lane :build_apk do
+    puts("==> 👉 Build file apk")
+
+    # Clean build old if exits
+    # gradle(task: "clean assembleRelease")
+    gradle(task: "clean")
+
+    # Get build number lasted on Firebase App Distribution
+    latest_release = firebase_app_distribution_get_latest_release(app: "#{app_id}", service_credentials_file: "#{json_key_file}")
+    if latest_release.nil?
+      latest_version_code = 1
+    else
+      latest_version_code = latest_release[:buildVersion].to_i + 1
+    end
+    puts("==> 👉 latest_version_code: #{latest_version_code}")
+
+    # Increment version code
+    increment_version_code(gradle_file_path: "app/build.gradle.kts", version_code: latest_version_code)
+
+    # Build app and export apk
+    gradle(
+      task: "assemble",
+      flavor: "dev",
+      flags: '-Ptarget=lib/main.dart',
+      build_type: "Release",
+    )
+  end
+
+  # Upload Firebase App Distribution
+  lane :upload_app do
+    puts("==> 👉 Upload Firebase App Distribution")
+    # Get the current version code for release notes
+    current_version_code = get_version_code_from_gradle(gradle_file_path)
+    firebase_app_distribution(
+      app: "#{app_id}", 
+      firebase_cli_token: ENV["FIREBASE_TOKEN"],
+      apk_path: File.expand_path("../../build/app/outputs/flutter-apk/app-release.apk", __dir__),
+      groups: "#{groups_test}",
+      release_notes: "Build #{latest_version_name} (#{current_version_code})"
+    )
+  end
+  # fastlane android firebase_dev
+  lane :firebase_dev do
+    puts("==> 👉 Build and upload app to Firebase App")
+    build_apk
+    upload_app
+    report_app
+  end
+
+  # fastlane android google_store_dev
+  lane :google_store_dev do
+    puts("==> 👉 Build and upload app to Google Store")
+    build_apk
+    upload_app
+    report_app
+  end
+
+  # fastlane android firebase_release
+  lane :firebase_release do
+    puts("==> 👉 Build and upload release app to Firebase App Distribution")
+    build_apk
+    upload_app
+    report_app
+  end
+
+end
